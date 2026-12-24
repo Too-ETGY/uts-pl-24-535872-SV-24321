@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\HealthController;
+use App\Http\Controllers\Api\MetricsController;
 use App\Http\Controllers\Api\NoteController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public routes
 Route::get('/health', [HealthController::class, 'check'])->name('health');
+Route::get('/metrics', [MetricsController::class, 'index'])->name('metrics');
 Route::post('/login', [AuthController::class, 'login'])->name('login');
 
 // Protected routes (Sanctum)

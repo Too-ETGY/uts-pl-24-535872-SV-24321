@@ -1,0 +1,12 @@
+groups:
+  - name: application-alerts
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="laravel-app"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Laravel application is down"
+          description: "The Laravel application backend has been unreachable for 2 minutes. Check Docker Compose status and database connectivity."
+          action: "Restart backend service with: docker compose restart backend"
