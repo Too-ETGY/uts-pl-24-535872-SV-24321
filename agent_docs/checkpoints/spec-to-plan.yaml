@@ -1,0 +1,116 @@
+# Spec-to-Plan Traceability Checkpoint
+metadata:
+  generated: "2026-10-22"
+  source_spec: "../instructions.md"
+  target_plan: "../generalist-plan.md"
+
+summary:
+  total_requirements: 8
+  covered_requirements: 8
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Users can log in and log out; protected API operations require Sanctum authentication."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-2 and Phase-3"
+      phase_name: "Backend and frontend"
+      items:
+        - item_id: "2.1"
+          description: "Implement authentication and token lifecycle."
+        - item_id: "2.2"
+          description: "Protect note operations with Sanctum."
+        - item_id: "3.1"
+          description: "Implement frontend login, logout, and guarded routes."
+    notes: "Requirement label is derived for planning; no REQ identifiers exist in the source instructions."
+  - req_id: "REQ-002"
+    req_description: "Authenticated users can create, read, update, and delete their own validated notes."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Backend"
+      items:
+        - item_id: "2.2"
+          description: "Implement owned-note CRUD, validation, and JSON status behavior."
+        - item_id: "2.3"
+          description: "Test CRUD, validation, authentication, and user isolation."
+    notes: "The Note resource replaces the instructions' Buku example."
+  - req_id: "REQ-003"
+    req_description: "Vue provides a satirical notebook UI for sign-in and note CRUD."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Frontend"
+      items:
+        - item_id: "3.1"
+          description: "Implement API client, auth handling, and route guard."
+        - item_id: "3.2"
+          description: "Implement the satirical notebook and note CRUD."
+    notes: "Visual direction is a minimal planning assumption because the source instructions do not specify a design."
+  - req_id: "REQ-004"
+    req_description: "Docker Compose runs the frontend, backend, and MySQL with persistent database storage."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Containers"
+      items:
+        - item_id: "4.1"
+          description: "Build Dockerfiles and Compose services with a named MySQL volume."
+        - item_id: "4.2"
+          description: "Verify startup, browser CRUD, and persistence."
+    notes: ""
+  - req_id: "REQ-005"
+    req_description: "GitHub Actions runs backend tests and frontend build on required branches and pull requests."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "CI"
+      items:
+        - item_id: "5.1"
+          description: "Run backend-test and frontend-build CI jobs."
+    notes: ""
+  - req_id: "REQ-006"
+    req_description: "Only successful pushes to main publish backend and frontend images to GHCR with commit-SHA tags."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "CD"
+      items:
+        - item_id: "5.2"
+          description: "Gate image publishing on main push and passing CI."
+    notes: ""
+  - req_id: "REQ-007"
+    req_description: "Follow branch protection and PR rules, export Postman requests, and prepare required evidence/report."
+    priority: "Required"
+    plan_mapping:
+      phase: "Phase-1, Phase-2, and Phase-4"
+      phase_name: "Repository setup, API handoff, and final evidence"
+      items:
+        - item_id: "1.1"
+          description: "Create branches and protect main/dev."
+        - item_id: "2.4"
+          description: "Export the verified Postman collection."
+        - item_id: "5.3"
+          description: "Verify protections and prepare screenshots/PDF report."
+    notes: ""
+  - req_id: "REQ-008"
+    req_description: "FrankenPHP is an optional bonus and does not block core acceptance."
+    priority: "Optional"
+    plan_mapping:
+      phase: "Optional phase"
+      phase_name: "FrankenPHP bonus"
+      items:
+        - item_id: "6.1"
+          description: "Optionally switch backend runtime after core Compose acceptance."
+    notes: ""
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "REQ identifiers and note-specific fields are planning labels/assumptions; the source instructions contain no formal feature-spec IDs or Note schema."

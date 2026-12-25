@@ -1,5 +1,3 @@
-agent_docs/
-
 # Environment
 .env
 .env.local

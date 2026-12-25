@@ -1,0 +1,227 @@
+# Plan-to-Tasks Traceability Checkpoint
+metadata:
+  generated: "2026-10-22"
+  source_plan: "../generalist-plan.md"
+  target_tasks: "../generalist-plan.md and role-specific plan checklists"
+
+summary:
+  total_plan_items: 15
+  covered_plan_items: 15
+  missing_plan_items: 0
+  coverage_percentage: 100.0
+  total_tasks_generated: 42
+  orphan_tasks: 0
+
+phases:
+  - phase_id: "Phase-1"
+    phase_name: "Repository and contract"
+    items:
+      - item_id: "1.1"
+        description: "Repository structure, branch workflow, and protection."
+        tasks:
+          - task_id: "T001"
+            description: "Create repo structure and protect main/dev."
+      - item_id: "1.2"
+        description: "Define the shared note API contract."
+        tasks:
+          - task_id: "T002"
+            description: "Record note fields, auth, status codes, and response examples."
+          - task_id: "T023"
+            description: "Publish backend contract and environment handoff."
+  - phase_id: "Phase-2"
+    phase_name: "Backend"
+    items:
+      - item_id: "2.1"
+        description: "Authentication."
+        tasks:
+          - task_id: "T003"
+            description: "Implement Laravel/Sanctum login and logout."
+          - task_id: "T016"
+            description: "Initialize Laravel and implement auth."
+          - task_id: "T017"
+            description: "Return login token and revoke it on logout."
+      - item_id: "2.2"
+        description: "Owned-note API."
+        tasks:
+          - task_id: "T004"
+            description: "Implement note model, migration, validation, CRUD, and ownership."
+          - task_id: "T018"
+            description: "Add notes migration and model."
+          - task_id: "T019"
+            description: "Implement scoped, validated note CRUD."
+          - task_id: "T020"
+            description: "Register auth and note routes."
+      - item_id: "2.3"
+        description: "Backend tests."
+        tasks:
+          - task_id: "T005"
+            description: "Test authentication, CRUD, validation, and user isolation."
+          - task_id: "T021"
+            description: "Add API feature tests."
+          - task_id: "T022"
+            description: "Run Laravel tests inside the running PHP 8.5.12+ Compose backend container and resolve failures."
+      - item_id: "2.4"
+        description: "Postman collection."
+        tasks:
+          - task_id: "T006"
+            description: "Export the verified API requests."
+          - task_id: "T024"
+            description: "Create the token-aware Postman collection."
+  - phase_id: "Phase-3"
+    phase_name: "Frontend"
+    items:
+      - item_id: "3.1"
+        description: "API client and authentication UI behavior."
+        tasks:
+          - task_id: "T007"
+            description: "Implement client, auth, token handling, and route guard."
+          - task_id: "T025"
+            description: "Create Axios client."
+          - task_id: "T026"
+            description: "Implement token persistence and auth error handling."
+          - task_id: "T027"
+            description: "Protect notebook routes."
+      - item_id: "3.2"
+        description: "Satirical notebook and CRUD UI."
+        tasks:
+          - task_id: "T008"
+            description: "Implement the notebook and note CRUD flows."
+          - task_id: "T028"
+            description: "Implement login view."
+          - task_id: "T029"
+            description: "Implement notes list and CRUD flows."
+          - task_id: "T030"
+            description: "Add responsive satirical styling."
+      - item_id: "3.3"
+        description: "Frontend configuration and verification."
+        tasks:
+          - task_id: "T009"
+            description: "Verify API integration and run the production build inside the running Node container."
+          - task_id: "T031"
+            description: "Configure development and production API URLs."
+          - task_id: "T032"
+            description: "Run frontend install/build/tests inside the running Node 24.22.1+ container and verify browser flows."
+  - phase_id: "Phase-4"
+    phase_name: "Containers and delivery"
+    items:
+      - item_id: "4.1"
+        description: "Dockerfiles and Compose services."
+        tasks:
+          - task_id: "T010"
+            description: "Add production Dockerfiles and Compose configuration."
+          - task_id: "T033"
+            description: "Add backend production/test targets with PHP 8.5.12+ and Composer 2.10.3+."
+          - task_id: "T034"
+            description: "Add frontend targets with Node 24.22.1+ and production Nginx proxy."
+          - task_id: "T035"
+            description: "Add environment example and production plus opt-in running dev/test Compose services."
+      - item_id: "4.2"
+        description: "Compose verification."
+        tasks:
+          - task_id: "T011"
+            description: "Verify startup, CRUD, and persistent data."
+          - task_id: "T036"
+            description: "Run checks inside running Compose containers and verify integration/persistence."
+      - item_id: "5.1"
+        description: "Continuous integration."
+        tasks:
+          - task_id: "T012"
+            description: "Add backend test and frontend build jobs."
+          - task_id: "T037"
+            description: "Implement CI jobs that execute checks inside running, version-pinned Docker containers."
+          - task_id: "T038"
+            description: "Configure triggers and required branch checks."
+      - item_id: "5.2"
+        description: "GHCR publish workflow."
+        tasks:
+          - task_id: "T013"
+            description: "Add main-only SHA-tagged GHCR publishing."
+          - task_id: "T039"
+            description: "Gate deploy job on main push and passing checks."
+          - task_id: "T040"
+            description: "Build and publish SHA-tagged images."
+          - task_id: "T041"
+            description: "Document safe GitHub configuration."
+      - item_id: "5.3"
+        description: "Final evidence and report."
+        tasks:
+          - task_id: "T014"
+            description: "Verify branch protections and prepare assignment evidence/report."
+      - item_id: "6.1"
+        description: "Optional FrankenPHP bonus."
+        tasks:
+          - task_id: "T015"
+            description: "Optionally switch runtime after core Compose acceptance."
+          - task_id: "T042"
+            description: "Implement and verify optional FrankenPHP configuration."
+
+missing_plan_items: []
+orphan_tasks: []
+
+upstream_trace:
+  - plan_item: "1.1"
+    source_requirements: ["REQ-007"]
+    tasks: ["T001"]
+    full_trace: "REQ-007 → 1.1 → T001"
+  - plan_item: "1.2"
+    source_requirements: ["REQ-001", "REQ-002", "REQ-003"]
+    tasks: ["T002", "T023"]
+    full_trace: "REQ-001,REQ-002,REQ-003 → 1.2 → T002,T023"
+  - plan_item: "2.1"
+    source_requirements: ["REQ-001"]
+    tasks: ["T003", "T016", "T017"]
+    full_trace: "REQ-001 → 2.1 → T003,T016,T017"
+  - plan_item: "2.2"
+    source_requirements: ["REQ-001", "REQ-002"]
+    tasks: ["T004", "T018", "T019", "T020"]
+    full_trace: "REQ-001,REQ-002 → 2.2 → T004,T018,T019,T020"
+  - plan_item: "2.3"
+    source_requirements: ["REQ-002"]
+    tasks: ["T005", "T021", "T022"]
+    full_trace: "REQ-002 → 2.3 → T005,T021,T022"
+  - plan_item: "2.4"
+    source_requirements: ["REQ-007"]
+    tasks: ["T006", "T024"]
+    full_trace: "REQ-007 → 2.4 → T006,T024"
+  - plan_item: "3.1"
+    source_requirements: ["REQ-001", "REQ-003"]
+    tasks: ["T007", "T025", "T026", "T027"]
+    full_trace: "REQ-001,REQ-003 → 3.1 → T007,T025,T026,T027"
+  - plan_item: "3.2"
+    source_requirements: ["REQ-003"]
+    tasks: ["T008", "T028", "T029", "T030"]
+    full_trace: "REQ-003 → 3.2 → T008,T028,T029,T030"
+  - plan_item: "3.3"
+    source_requirements: ["REQ-003"]
+    tasks: ["T009", "T031", "T032"]
+    full_trace: "REQ-003 → 3.3 → T009,T031,T032"
+  - plan_item: "4.1"
+    source_requirements: ["REQ-004"]
+    tasks: ["T010", "T033", "T034", "T035"]
+    full_trace: "REQ-004 → 4.1 → T010,T033,T034,T035"
+  - plan_item: "4.2"
+    source_requirements: ["REQ-004"]
+    tasks: ["T011", "T036"]
+    full_trace: "REQ-004 → 4.2 → T011,T036"
+  - plan_item: "5.1"
+    source_requirements: ["REQ-005", "REQ-007"]
+    tasks: ["T012", "T037", "T038"]
+    full_trace: "REQ-005,REQ-007 → 5.1 → T012,T037,T038"
+  - plan_item: "5.2"
+    source_requirements: ["REQ-006"]
+    tasks: ["T013", "T039", "T040", "T041"]
+    full_trace: "REQ-006 → 5.2 → T013,T039,T040,T041"
+  - plan_item: "5.3"
+    source_requirements: ["REQ-007"]
+    tasks: ["T014"]
+    full_trace: "REQ-007 → 5.3 → T014"
+  - plan_item: "6.1"
+    source_requirements: ["REQ-008"]
+    tasks: ["T015", "T042"]
+    full_trace: "REQ-008 → 6.1 → T015,T042"
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "The master task list and role checklists are both included intentionally: master tasks summarize ownership; role task IDs provide agent-ready subtasks."
