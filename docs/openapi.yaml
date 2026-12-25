@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Notes API with Search and Sort
+  version: 1.0.0
+paths:
+  /api/notes:
+    get:
+      summary: Get list of notes with optional search and sort
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [latest, oldest]
+      responses:
+        '200':
+          description: Successful retrieval of notes
+        '401':
+          description: Unauthorized (missing or invalid token)
