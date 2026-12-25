@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import api from '../api';
 
@@ -12,6 +12,10 @@ const deletingId = ref(null);
 const errorMessage = ref('');
 const successMessage = ref('');
 const currentUser = ref(null);
+
+// Search & Sort state
+const searchQuery = ref('');
+const sortOrder = ref('latest');
 
 // Form state
 const isEditing = ref(false);
@@ -35,7 +39,15 @@ const fetchNotes = async () => {
   loading.value = true;
   errorMessage.value = '';
   try {
-    const res = await api.get('/notes');
+    const params = {};
+    if (searchQuery.value.trim()) {
+      params.search = searchQuery.value.trim();
+    }
+    if (sortOrder.value) {
+      params.sort = sortOrder.value;
+    }
+
+    const res = await api.get('/notes', { params });
     notes.value = Array.isArray(res.data) ? res.data : [];
   } catch (err) {
     if (err.response && err.response.data && err.response.data.message) {
@@ -46,6 +58,19 @@ const fetchNotes = async () => {
   } finally {
     loading.value = false;
   }
+};
+
+// Debounced search / watch
+let searchTimer = null;
+const handleSearchInput = () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    fetchNotes();
+  }, 300);
+};
+
+const handleSortChange = () => {
+  fetchNotes();
 };
 
 const resetForm = () => {
@@ -78,26 +103,20 @@ const handleSubmit = async () => {
 
   try {
     if (isEditing.value) {
-      const res = await api.put(`/notes/${editingId.value}`, {
+      await api.put(`/notes/${editingId.value}`, {
         title: formTitle.value.trim(),
         content: formContent.value.trim(),
       });
-      // Replace updated item in local list
-      const idx = notes.value.findIndex((n) => n.id === editingId.value);
-      if (idx !== -1) {
-        notes.value[idx] = res.data;
-      }
       successMessage.value = 'Revisi keluhan berhasil diarsipkan!';
     } else {
-      const res = await api.post('/notes', {
+      await api.post('/notes', {
         title: formTitle.value.trim(),
         content: formContent.value.trim(),
       });
-      // Prepend newly created item
-      notes.value.unshift(res.data);
       successMessage.value = 'Keluhan baru berhasil dicatat dalam berkas!';
     }
     resetForm();
+    fetchNotes();
   } catch (err) {
     if (err.response && err.response.status === 422 && err.response.data.errors) {
       const errors = err.response.data.errors;
@@ -284,6 +303,31 @@ onMounted(() => {
           </button>
         </div>
 
+        <!-- Search and Sort Toolbar -->
+        <div class="search-sort-toolbar">
+          <div class="search-box">
+            <input
+              v-model="searchQuery"
+              @input="handleSearchInput"
+              type="text"
+              class="form-input search-input"
+              placeholder="Cari keluhan (kata kunci)..."
+              aria-label="Cari keluhan"
+            />
+          </div>
+          <div class="sort-box">
+            <select
+              v-model="sortOrder"
+              @change="handleSortChange"
+              class="form-select sort-select"
+              aria-label="Urutkan catatan"
+            >
+              <option value="latest">Terbaru ke Terlama</option>
+              <option value="oldest">Terlama ke Terbaru</option>
+            </select>
+          </div>
+        </div>
+
         <div v-if="loading" class="state-placeholder">
           <div class="spinner"></div>
           <p>Membuka lemari arsip negara...</p>
@@ -291,10 +335,9 @@ onMounted(() => {
 
         <div v-else-if="notes.length === 0" class="empty-placeholder">
           <div class="empty-icon">📂</div>
-          <h3>Belum ada berkas keluhan tersimpan.</h3>
+          <h3>Belum ada berkas keluhan ditemukan.</h3>
           <p>
-            Semua urusan tampak berjalan lancar, atau warga belum sempat mengeluh?
-            Gunakan formulir di sebelah kiri untuk menulis keluhan pertama Anda.
+            Tidak ada keluhan yang cocok dengan pencarian Anda atau belum ada catatan tersimpan.
           </p>
         </div>
 
