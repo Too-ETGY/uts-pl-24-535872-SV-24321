@@ -11,14 +11,27 @@ use Illuminate\Support\Facades\Log;
 class NoteController extends Controller
 {
     /**
-     * Display a listing of the authenticated user's notes.
+     * Display a listing of the authenticated user's notes with optional search and sort.
      */
     public function index(Request $request): JsonResponse
     {
-        $notes = $request->user()
-            ->notes()
-            ->latest()
-            ->get();
+        $query = $request->user()->notes();
+
+        if ($search = $request->input('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('content', 'like', "%{$search}%");
+            });
+        }
+
+        $sort = $request->input('sort', 'latest');
+        if ($sort === 'oldest') {
+            $query->oldest();
+        } else {
+            $query->latest();
+        }
+
+        $notes = $query->get();
 
         return response()->json($notes, 200);
     }
