@@ -1,0 +1,35 @@
+# HASIL PENGUJIAN RED (TDD PHASE)
+
+Tanggal Pengujian: 25 Desember 2026
+Environment: Docker Container (Backend Laravel 13 / PHP 8.4)
+Skenario: Pengujian Acceptance Test Fitur Pencarian & Pengurutan Catatan (Sebelum Implementasi Controller)
+
+## Perintah Jalankan Tes:
+docker compose run --rm backend php artisan test tests/Feature/NoteSearchSortTest.php
+
+## Output Terminal (RED):
+   FAIL  Tests\Feature\NoteSearchSortTest
+  ⨯ can search notes by keyword
+  ──────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Feature\NoteSearchSortTest > can search notes by keyword   
+  Failed asserting that actual size [2] matches expected size [1].
+  --- Expected
+  + Actual
+  @@ -1,2 +1,2 @@
+  -1
+  +2
+
+  ⨯ can sort notes latest and oldest
+  ──────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Feature\NoteSearchSortTest > can sort notes latest and oldest
+  Failed asserting that two strings are equal.
+  --- Expected
+  + Actual
+  @@ -1,1 +1,1 @@
+  -First Note
+  +Second Note
+
+Tests:  2 failed (4 assertions)
+Duration: 0.38s
+
+STATUS: RED (GAGAL KARENA LOGIKA PENCARIAN & PENGURUTAN BELUM DIIMPLEMENTASIKAN DI NOTE CONTROLLER)
