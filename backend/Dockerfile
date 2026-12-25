@@ -39,13 +39,18 @@ RUN install-php-extensions pdo_mysql bcmath zip
 WORKDIR /var/www/html
 
 COPY --from=composer:2.10 /usr/bin/composer /usr/bin/composer
-COPY --from=deps /var/www/html/vendor ./vendor
-COPY . .
+COPY --from=deps --chown=www-data:www-data /var/www/html/vendor ./vendor
+COPY --chown=www-data:www-data . .
 
 RUN composer dump-autoload --optimize \
-    && php artisan config:clear
+    && php artisan config:clear \
+    && chown -R www-data:www-data /var/www/html \
+    && mkdir -p /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 COPY Caddyfile /etc/caddy/Caddyfile
+
+USER www-data
 
 EXPOSE 8000
 CMD ["sh", "-c", "php artisan migrate --force && frankenphp run --config /etc/caddy/Caddyfile --adapter caddyfile"]
