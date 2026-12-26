@@ -8,4 +8,3 @@
    - Modifikasi `NoteController@index` di Laravel untuk mendukung query parameter `search` dan `sort`.
 4. **feat: implement frontend search and sort controls**
    - Tambahkan input pencarian dan dropdown pengurutan pada komponen frontend Vue.js (`frontend/src/views/Notes.vue`), lalu uji integrasinya.
-
